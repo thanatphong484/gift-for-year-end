@@ -194,3 +194,30 @@ dialog :focus-visible{outline-color:var(--ink)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .fall{display:none}
 }
+/* love meter at the end of letter */
+.love-meter-wrap{grid-column:1/-1;justify-self:center;width:min(100%,38rem);margin-top:1.5rem;padding:1.5rem 1.25rem;background:var(--paper);color:var(--ink);border:var(--line);border-radius:18px;display:grid;gap:1rem;justify-items:center;text-align:center;animation:arrive .5s var(--out)}
+.love-meter-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;padding-block:2.2rem .4rem}
+.love-tube-box{position:relative;flex:1;max-width:22rem;height:40px;background:#ffe4ea;border:var(--line);border-radius:999px;overflow:hidden;box-shadow:inset 0 3px 0 #3d0f1f26;transition:transform .25s var(--out),opacity .25s ease}
+.love-tube-fill{height:100%;width:0%;background:linear-gradient(90deg,#e03b54,var(--red),#ff5c77);border-radius:999px;transition:width .28s var(--out)}
+.love-tube-text{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--ink);text-shadow:0 1px 0 var(--paper);pointer-events:none}
+.meter-doll{position:relative;z-index:2;width:76px;height:76px;flex:none;transition:transform .55s var(--out)}
+.meter-doll-start{margin-right:-16px;transform:translateY(-28px) rotate(-10deg)}
+.meter-doll-end{margin-left:-16px;transform:translateY(-28px) rotate(10deg)}
+.love-meter-stage.shake .love-tube-box{animation:meterShake .3s ease}
+@keyframes meterShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px) rotate(-1deg)}
+  50%{transform:translateX(6px) rotate(1deg)}
+  75%{transform:translateX(-4px)}
+}
+.love-meter-stage.broken .love-tube-box{opacity:0;transform:scale(1.22)}
+.love-meter-stage.broken .meter-doll-start{transform:translate(-34px,-46px) rotate(-26deg)}
+.love-meter-stage.broken .meter-doll-end{transform:translate(34px,-46px) rotate(26deg)}
+.love-shards{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.love-shard{position:absolute;left:50%;top:55%;width:18px;height:14px;background:var(--red);border:2px solid var(--ink);clip-path:polygon(8% 0,100% 18%,82% 100%,0 78%);animation:shardBurst .95s var(--out) forwards}
+@keyframes shardBurst{
+  0%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.45) rotate(var(--rot));opacity:0}
+}
+.love-meter-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center}
+.love-burst-msg{font-family:var(--display);font-size:clamp(1.15rem,4vw,1.65rem);line-height:1.45;color:var(--red);background:var(--butter);border:var(--line);border-radius:14px;padding:.85rem 1.15rem;box-shadow:0 4px 0 var(--ink);animation:pop .45s var(--out)}
