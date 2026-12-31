@@ -93,6 +93,7 @@
     <li><button data-go="game">เกม</button></li>
     <li><button data-go="gallery">รูป</button></li>
     <li><button data-go="letter">จดหมาย</button></li>
+    <li><button data-go="love">ด่านสุดท้าย</button></li>
   </ol>
 </nav>
 
@@ -204,19 +205,15 @@
       <span>แตะเพื่อเปิดจดหมาย</span>
     </button>
     <article class="paper" id="paper" hidden tabindex="-1"></article>
-      <section class="scene letter" id="letter" hidden>
-    
-    <button class="envelope" id="envelope" aria-expanded="false" aria-controls="paper">
-      <svg viewBox="0 0 320 210" aria-hidden="true">
-        <g stroke="#3d0f1f" stroke-width="3" stroke-linejoin="round"><rect x="3" y="3" width="314" height="204" rx="8" fill="#f9cbd3"/><path fill="none" d="M5 204l116-96M315 204L199 108"/><path fill="#ffd977" d="M5 6l155 122L315 6z"/></g>
-        <use href="#heart" x="132" y="88" width="56" height="56" fill="#c92c43"/>
-      </svg>
-      <span>แตะเพื่อเปิดจดหมาย</span>
-    </button>
-    <article class="paper" id="paper" hidden tabindex="-1"></article>
+    <button class="btn next" id="toLove" data-go="love" hidden style="margin-top: 24px;">ไปด่านสุดท้าย</button>
+  </section>
 
-    <!-- ต่อท้ายจดหมาย: หลอดความรักสีแดง 10 คลิก -->
-    <div class="love-meter-wrap" id="loveMeterWrap" hidden>
+  <!-- หน้าหลอดความรักแยกออกมาต่างหาก -->
+  <section class="scene love" id="love" hidden>
+    <h2 tabindex="-1">ด่านสุดท้าย</h2>
+    <p class="lead">เติมความรักให้เต็ม แล้วเตรียมไปเช็กไลน์</p>
+
+    <div class="love-meter-wrap" id="loveMeterWrap">
       <div class="love-meter-stage" id="loveMeterStage">
         <svg class="meter-doll meter-doll-start" viewBox="0 0 100 100" aria-hidden="true">
           <use href="#him"/>
@@ -243,8 +240,6 @@
         ความรักเต็มหลอดจนหลอดแตกแล้ว ลองไปเช็คไลน์ดูสิ
       </p>
     </div>
-  </section>
-
   </section>
 </main>
 
