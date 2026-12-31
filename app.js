@@ -361,10 +361,64 @@
     if (Math.abs(d) > 45) show(shown + (d < 0 ? 1 : -1));
   });
 
-  /* ---------- letter ---------- */
+   /* ---------- letter ---------- */
   // Count calendar days in Thailand (UTC+7), whatever the phone's timezone.
   const today = Math.floor((Date.now() + 7 * 36e5) / 864e5);
   $('#days').textContent = (today - Date.UTC(year, month - 1, day) / 864e5).toLocaleString('en-US');
+
+  const LOVE_GOAL = 10;
+  let loveClicks = 0;
+
+  function spawnShards() {
+    const layer = $('#loveShards');
+    layer.replaceChildren();
+    const count = 24;
+    for (let i = 0; i < count; i++) {
+      const s = el('span', 'love-shard');
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 90 + Math.random() * 140;
+      s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+      s.style.setProperty('--dy', `${Math.sin(angle) * dist - 20}px`);
+      s.style.setProperty('--rot', `${Math.random() * 540 - 270}deg`);
+      layer.append(s);
+    }
+  }
+
+  function resetLoveMeter() {
+    loveClicks = 0;
+    $('#loveMeterStage').classList.remove('broken', 'shake');
+    $('#loveShards').replaceChildren();
+    $('#loveTubeFill').style.width = '0%';
+    $('#loveTubeText').textContent = `0 / ${LOVE_GOAL}`;
+    $('#loveMeterBtn').disabled = false;
+    $('#loveMeterBtn').textContent = 'กดรักอีก ❤️';
+    $('#loveMeterReset').hidden = true;
+    $('#loveBurstMsg').hidden = true;
+  }
+
+  $('#loveMeterBtn').addEventListener('click', async () => {
+    if (loveClicks >= LOVE_GOAL) return;
+    loveClicks += 1;
+    $('#loveTubeFill').style.width = `${(loveClicks / LOVE_GOAL) * 100}%`;
+    $('#loveTubeText').textContent = `${loveClicks} / ${LOVE_GOAL}`;
+
+    const stage = $('#loveMeterStage');
+    stage.classList.remove('shake');
+    void stage.offsetWidth;
+    stage.classList.add('shake');
+
+    if (loveClicks === LOVE_GOAL) {
+      $('#loveMeterBtn').disabled = true;
+      await wait(240);
+      stage.classList.add('broken');
+      spawnShards();
+      rainHearts(42);
+      $('#loveBurstMsg').hidden = false;
+      $('#loveMeterReset').hidden = false;
+    }
+  });
+
+  $('#loveMeterReset').addEventListener('click', resetLoveMeter);
 
   $('#envelope').addEventListener('click', () => {
     const p = $('#paper');
@@ -373,24 +427,9 @@
     p.replaceChildren(el('h3', '', G.letter.to), ...G.letter.body.map((t) => el('p', '', t)), el('p', 'sign', G.letter.from), love);
     $('#envelope').hidden = true;
     p.hidden = false;
+    $('#loveMeterWrap').hidden = false;
+    resetLoveMeter();
     p.focus({ preventScroll: true });
     scrollTo({ top: p.offsetTop - 84, behavior: 'smooth' }); // offsetTop ignores the unfold animation
     rainHearts(24);
   });
-
-  function rainHearts(n) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    for (let i = 0; i < n; i++) {
-      const h = icon('heart');
-      const size = 16 + Math.random() * 26;
-      h.setAttribute('class', 'fall');
-      h.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-duration:${2.2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.8}s;--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 360 - 180}deg`;
-      h.addEventListener('animationend', () => h.remove());
-      document.body.append(h);
-    }
-  }
-
-  // A refresh after unlocking returns to the same stop.
-  const at = store.get('at');
-  if (STOPS.includes(at)) go(at);
-})();
