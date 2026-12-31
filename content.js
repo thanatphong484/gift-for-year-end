@@ -43,12 +43,12 @@ window.GIFT = {
 
   // Leave photo empty to show the drawing. Example: photo: 'photos/1.jpg'
   gallery: [
-    { art: 'sea',    photo: '', title: 'ทะเล',        caption: 'ไม่ได้จองอะไรไว้เลย แต่มีมึงนั่งข้าง ๆ ก็พอแล้ว' },
-    { art: 'dinner', photo: '', title: 'Fame Time',   caption: 'ร้านเดิม คนเดิม แล้วก็อร่อยเหมือนเดิม' },
-    { art: 'mist',   photo: '', title: 'ภูเขา',       caption: 'หมอกหนาแค่ไหน กูก็หามึงเจอ' },
-    { art: 'road',   photo: '', title: 'ระหว่างทาง',  caption: 'หลงทางกับมึง ก็นับว่าเป็นที่เที่ยว' },
-    { art: 'stars',  photo: '', title: 'ใต้ดาว',      caption: 'ดาวเยอะมาก แต่กูมองอยู่คนเดียว' },
-    { art: 'market', photo: '', title: 'ตลาดกลางคืน', caption: 'บอกว่าเดินเล่นเฉย ๆ แล้วก็ได้กินทุกร้าน' },
+    { art: 'sea',    photo: '', title: 'ลอยกระทงครั้งแรก',        caption: 'วันนั้นกูดีใจมากมันเร็วมาก ตั้งตัวไม่ถูกเลย' },
+    { art: 'dinner', photo: '', title: 'หนังเรื่องแรก',   caption: 'หนังเรื่องแรกที่ดูกับอ้วนจำไม่ลืมแน่นอน' },
+    { art: 'mist',   photo: '', title: 'photobooth',       caption: 'ถ่ายรูปตู้กันครั้งแรก เพื่อนแซวสุดๆ' },
+    { art: 'road',   photo: '', title: 'วันที่ธนัขพงศ์บอกณฤดี',  caption: 'อันนีเค้าไม่มีทางลืม แล้วก็ขอโทดที่ไม่ได้ขอในโดมดูดาวอันนั้นด้วยผิดแผนนิดหน่อย' },
+    { art: 'stars',  photo: '', title: 'valentines แรก',      caption: 'วาเลนไทน์แรกที่มีอ้วนน้อยดีใจสุดๆ' },
+    { art: 'market', photo: '', title: 'ของขวัญที่ชอบที่สุด', caption: 'เค้าไม่อยากได้อะไรเลย ขอให้ปีหน้าๆขึ้นไปมีอ้วนก็พอ รูปนี่เป็นรูปแรกที่ถ่ายเทอหลังจากบอกชอบมึง มึงตัวเล็กมากๆรูปนี้' },
   ],
 
   letter: {
