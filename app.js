@@ -433,3 +433,19 @@
     scrollTo({ top: p.offsetTop - 84, behavior: 'smooth' }); // offsetTop ignores the unfold animation
     rainHearts(24);
   });
+  function rainHearts(n) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < n; i++) {
+      const h = icon('heart');
+      const size = 16 + Math.random() * 26;
+      h.setAttribute('class', 'fall');
+      h.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-duration:${2.2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.8}s;--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 360 - 180}deg`;
+      h.addEventListener('animationend', () => h.remove());
+      document.body.append(h);
+    }
+  }
+
+  // A refresh after unlocking returns to the same stop.
+  const at = store.get('at');
+  if (STOPS.includes(at)) go(at);
+})();
