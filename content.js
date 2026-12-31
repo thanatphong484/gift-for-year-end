@@ -43,7 +43,7 @@ window.GIFT = {
 
   // Leave photo empty to show the drawing. Example: photo: 'photos/1.jpg'
   gallery: [
-    { art: 'sea',    photo: '', title: 'ลอยกระทงครั้งแรก',        caption: 'วันนั้นกูดีใจมากมันเร็วมาก ตั้งตัวไม่ถูกเลย' },
+    { art: '21DE1B8D-B220-4C6C-B6E7-B3AEE2ED8B26.jpg',    photo: '21DE1B8D-B220-4C6C-B6E7-B3AEE2ED8B26.jpg', title: 'ลอยกระทงครั้งแรก',        caption: 'วันนั้นกูดีใจมากมันเร็วมาก ตั้งตัวไม่ถูกเลย' },
     { art: 'dinner', photo: '', title: 'หนังเรื่องแรก',   caption: 'หนังเรื่องแรกที่ดูกับอ้วนจำไม่ลืมแน่นอน' },
     { art: 'mist',   photo: '', title: 'photobooth',       caption: 'ถ่ายรูปตู้กันครั้งแรก เพื่อนแซวสุดๆ' },
     { art: 'road',   photo: '', title: 'วันที่ธนัขพงศ์บอกณฤดี',  caption: 'อันนีเค้าไม่มีทางลืม แล้วก็ขอโทดที่ไม่ได้ขอในโดมดูดาวอันนั้นด้วยผิดแผนนิดหน่อย' },
