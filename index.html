@@ -204,6 +204,50 @@
       <span>แตะเพื่อเปิดจดหมาย</span>
     </button>
     <article class="paper" id="paper" hidden tabindex="-1"></article>
+      <section class="scene letter" id="letter" hidden>
+    <div class="count">
+      <h2 tabindex="-1">เราเป็นแฟนกันมาแล้ว</h2>
+      <p><b id="days"></b> วัน</p>
+    </div>
+    <button class="envelope" id="envelope" aria-expanded="false" aria-controls="paper">
+      <svg viewBox="0 0 320 210" aria-hidden="true">
+        <g stroke="#3d0f1f" stroke-width="3" stroke-linejoin="round"><rect x="3" y="3" width="314" height="204" rx="8" fill="#f9cbd3"/><path fill="none" d="M5 204l116-96M315 204L199 108"/><path fill="#ffd977" d="M5 6l155 122L315 6z"/></g>
+        <use href="#heart" x="132" y="88" width="56" height="56" fill="#c92c43"/>
+      </svg>
+      <span>แตะเพื่อเปิดจดหมาย</span>
+    </button>
+    <article class="paper" id="paper" hidden tabindex="-1"></article>
+
+    <!-- ต่อท้ายจดหมาย: หลอดความรักสีแดง 10 คลิก -->
+    <div class="love-meter-wrap" id="loveMeterWrap" hidden>
+      <div class="love-meter-stage" id="loveMeterStage">
+        <svg class="meter-doll meter-doll-start" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#him"/>
+        </svg>
+
+        <div class="love-tube-box" id="loveTubeBox" aria-label="หลอดความรัก">
+          <div class="love-tube-fill" id="loveTubeFill"></div>
+          <span class="love-tube-text" id="loveTubeText">0 / 10</span>
+        </div>
+
+        <svg class="meter-doll meter-doll-end" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#her"/>
+        </svg>
+
+        <div class="love-shards" id="loveShards" aria-hidden="true"></div>
+      </div>
+
+      <div class="love-meter-actions">
+        <button class="btn" type="button" id="loveMeterBtn">กดรักอีก ❤️</button>
+        <button class="text-btn" type="button" id="loveMeterReset" hidden>เริ่มหลอดใหม่</button>
+      </div>
+
+      <p class="love-burst-msg" id="loveBurstMsg" role="status" hidden>
+        ความรักเต็มหลอดจนหลอดแตกแล้ว ลองไปเช็คไลน์ดูสิ
+      </p>
+    </div>
+  </section>
+
   </section>
 </main>
 
