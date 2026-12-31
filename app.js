@@ -23,11 +23,12 @@
   };
 
   /* ---------- moving between stops ---------- */
-  const STOPS = ['chat', 'trip', 'game', 'gallery', 'letter'];
+  const STOPS = ['chat', 'trip', 'game', 'gallery', 'letter', 'love'];
   let reached = Math.min(STOPS.length - 1, Number(store.get('reached')) || 0);
 
   function go(name) {
     const i = STOPS.indexOf(name);
+    if (i === -1) return;
     reached = Math.max(reached, i);
     store.set('reached', reached);
     store.set('at', name);
@@ -43,6 +44,7 @@
     $(`#${name} h2`).focus({ preventScroll: true });
     if (name !== 'game') stopGame();
     if (name === 'chat' && !chatStarted) runChat();
+    if (name === 'love') resetLoveMeter();
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -361,7 +363,7 @@
     if (Math.abs(d) > 45) show(shown + (d < 0 ? 1 : -1));
   });
 
-   /* ---------- letter ---------- */
+  /* ---------- letter & love meter ---------- */
   // Count calendar days in Thailand (UTC+7), whatever the phone's timezone.
   const today = Math.floor((Date.now() + 7 * 36e5) / 864e5);
   $('#days').textContent = (today - Date.UTC(year, month - 1, day) / 864e5).toLocaleString('en-US');
@@ -426,13 +428,14 @@
     love.addEventListener('click', () => { love.textContent = 'รักอีก'; rainHearts(36); });
     p.replaceChildren(el('h3', '', G.letter.to), ...G.letter.body.map((t) => el('p', '', t)), el('p', 'sign', G.letter.from), love);
     $('#envelope').hidden = true;
+    $('#envelope').setAttribute('aria-expanded', 'true');
     p.hidden = false;
-    $('#loveMeterWrap').hidden = false;
-    resetLoveMeter();
+    if ($('#toLove')) $('#toLove').hidden = false;
     p.focus({ preventScroll: true });
     scrollTo({ top: p.offsetTop - 84, behavior: 'smooth' }); // offsetTop ignores the unfold animation
     rainHearts(24);
   });
+
   function rainHearts(n) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     for (let i = 0; i < n; i++) {
