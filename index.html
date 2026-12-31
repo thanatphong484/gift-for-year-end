@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>มีตั๋วมาส่ง</title>
+<meta name="description" content="ตั๋วหนึ่งใบ สำหรับคนหนึ่งคน">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c92c43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c92c43' d='M16 28C4 20 2 14 3 10c2-7 10-7 13-1 3-6 11-6 13 1 1 4-1 10-13 18z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;600;700&family=Chonburi&family=Mali:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-scene="lock">
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 32 32"><path d="M16 28C4 20 2 14 3 10c2-7 10-7 13-1 3-6 11-6 13 1 1 4-1 10-13 18z"/></symbol>
+  <!-- the two chubby ones -->
+  <symbol id="him" viewBox="0 0 100 100">
+    <g stroke="#3d0f1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#ffd977" d="M50 20c27 0 42 20 42 43 0 22-16 32-42 32S8 85 8 63c0-23 15-43 42-43z"/>
+      <path fill="#2c6658" d="M22 33c3-18 15-25 29-25s25 8 28 24c-18-6-38-6-57 1z"/>
+      <path fill="#2c6658" d="M70 30c10 0 20 3 24 8-7 3-17 1-26-3z"/>
+      <path fill="none" d="M43 65q3.5 5 7 0q3.5 5 7 0"/>
+    </g>
+    <g fill="#3d0f1f"><circle cx="34" cy="56" r="3.8"/><circle cx="66" cy="56" r="3.8"/></g>
+    <g fill="#ee7d86"><ellipse cx="24" cy="66" rx="7" ry="4.5"/><ellipse cx="76" cy="66" rx="7" ry="4.5"/></g>
+  </symbol>
+  <symbol id="her" viewBox="0 0 100 100">
+    <g stroke="#3d0f1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fff6ee" d="M50 20c27 0 42 20 42 43 0 22-16 32-42 32S8 85 8 63c0-23 15-43 42-43z"/>
+      <path fill="none" d="M29 57q5-6 10 0M61 57q5-6 10 0M44 66q6 7 12 0"/>
+      <g fill="#c92c43" stroke-width="2.5"><circle cx="72" cy="14" r="6"/><circle cx="82" cy="22" r="6"/><circle cx="78" cy="33" r="6"/><circle cx="66" cy="33" r="6"/><circle cx="62" cy="22" r="6"/></g>
+      <circle cx="72" cy="24" r="5" fill="#ffd977" stroke-width="2.5"/>
+    </g>
+    <g fill="#f4a3ab"><ellipse cx="23" cy="67" rx="7" ry="4.5"/><ellipse cx="77" cy="67" rx="7" ry="4.5"/></g>
+  </symbol>
+  <symbol id="plate" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#fff6ee" stroke="#3d0f1f" stroke-width="3"/>
+    <circle cx="32" cy="32" r="20" fill="none" stroke="#f3b6bf" stroke-width="2"/>
+    <path fill="#c92c43" d="M32 46c-11-7-14-13-13-18 2-7 10-7 13-1 3-6 11-6 13 1 1 5-2 11-13 18z"/>
+  </symbol>
+  <symbol id="plan" viewBox="0 0 64 64">
+    <path fill="#fff6ee" stroke="#3d0f1f" stroke-width="3" stroke-linejoin="round" d="M12 6h32l10 10v42H12z"/>
+    <text x="32" y="30" text-anchor="middle" font-size="16" font-weight="700" font-family="Bai Jamjuree" fill="#3d0f1f">แพลน</text>
+    <path stroke="#3d0f1f" stroke-width="2.5" d="M20 40h25M20 48h18"/>
+  </symbol>
+</svg>
+
+<nav class="route" aria-label="จุดแวะ" hidden>
+  <ol>
+    <li><button data-go="chat">แชท</button></li>
+    <li><button data-go="trip">ทริป</button></li>
+    <li><button data-go="game">เกม</button></li>
+    <li><button data-go="gallery">รูป</button></li>
+    <li><button data-go="letter">จดหมาย</button></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="scene lock" id="lock">
+    <div class="lock-intro">
+      <h1 tabindex="-1">มีตั๋วมาส่ง<br>ให้อ้วนน้อย</h1>
+      <p>ใส่วันครบรอบของเรา แล้วออกเดินทางกัน</p>
+    </div>
+    <div class="ticket" id="ticket">
+      <div class="pair" aria-hidden="true"><svg><use href="#him"/></svg><svg><use href="#her"/></svg></div>
+      <div class="stub">
+        <div class="stub-row"><span>ผู้โดยสาร</span><strong id="passenger"></strong></div>
+        <div class="slots" id="slots" aria-hidden="true">
+          <div><i></i><i></i><small>วัน</small></div>
+          <div><i></i><i></i><small>เดือน</small></div>
+          <div><i></i><i></i><i></i><i></i><small>ปี พ.ศ. หรือ ค.ศ.</small></div>
+        </div>
+        <p class="lock-msg" id="lockMsg" role="status">ตัวเลข 8 หลัก วัน เดือน ปี</p>
+      </div>
+      <div class="pad" id="pad" role="group" aria-label="แป้นใส่รหัส"></div>
+    </div>
+  </section>
+
+  <section class="scene chat" id="chat" hidden>
+    <div class="phone">
+      <header>
+        <svg aria-hidden="true"><use href="#him"/></svg>
+        <div><h2 tabindex="-1">เม่นอ้วน</h2><p id="chatState">ออนไลน์อยู่</p></div>
+        <button class="text-btn" id="chatAgain" hidden>เล่นใหม่</button>
+      </header>
+      <div class="log" id="log" role="log" aria-label="ข้อความ" tabindex="0"></div>
+      <div class="replies" id="replies"></div>
+    </div>
+  </section>
+
+  <section class="scene trip" id="trip" hidden>
+    <h2 tabindex="-1">เที่ยวแบบไม่มีแพ&#8288;ลน<br>แต่มีมึงไปด้วย</h2>
+    <p class="lead">อยากไปก็ไป นึกออกตอนไหนก็ออกรถตอนนั้น นี่แหละทริปของเรา</p>
+    <div class="boarding">
+      <div class="boarding-main" aria-live="polite">
+        <p class="from">จากบ้าน ไป</p>
+        <p class="dest" id="dest">ไหนดี</p>
+        <dl><div><dt>ออกเดินทาง</dt><dd id="when">เดี๋ยวนี้เลย</dd></div><div><dt>สิ่งที่ต้องพก</dt><dd id="bring">อ้วนน้อย</dd></div></dl>
+      </div>
+      <button class="btn" id="roll">สุ่มที่เที่ยว</button>
+    </div>
+    <div class="fame">
+      <svg aria-hidden="true" viewBox="0 0 320 230">
+        <ellipse cx="160" cy="196" rx="156" ry="32" fill="#c92c43" stroke="#3d0f1f" stroke-width="3"/>
+        <use href="#him" x="22" y="42" width="130" height="130"/><use href="#her" x="168" y="42" width="130" height="130"/>
+        <use href="#plate" x="112" y="138" width="92" height="76"/>
+      </svg>
+      <div>
+        <h3>แวะ Fame Time ก่อน</h3>
+        <p>ร้านโปรดของเรา ถามกันทุกทีว่ากินอะไรดี แล้วก็จบที่ร้านนี้ทุกที</p>
+      </div>
+    </div>
+    <button class="btn next" data-go="game">ขึ้นรถเลย</button>
+  </section>
+
+  <section class="scene game" id="game" hidden>
+    <div class="game-text">
+      <h2 tabindex="-1">ขับหลบแพ&#8288;ลน</h2>
+      <p class="lead">เก็บหัวใจให้ครบ <b class="goal"></b> ดวง จาน Fame Time ได้สองดวง ส่วนกระดาษแพ&#8288;ลนให้หลบ เพราะเราไม่ใช้</p>
+      <p class="score"><svg aria-hidden="true"><use href="#heart"/></svg><b id="score">0</b><span>จาก <span class="goal"></span></span></p>
+    </div>
+    <div class="road" id="road" tabindex="0" role="application" aria-label="ถนน แตะเลนหรือกดลูกศรซ้ายขวาเพื่อเลี้ยว">
+      <div class="lines" aria-hidden="true"></div>
+      <div class="items" id="items" aria-hidden="true"></div>
+      <div class="car" id="car" aria-hidden="true">
+        <svg viewBox="0 0 110 120">
+          <g stroke="#3d0f1f" stroke-width="3" stroke-linejoin="round">
+            <path fill="#3d0f1f" d="M8 78h16v34H8zM86 78h16v34H86z"/>
+            <rect x="6" y="52" width="98" height="52" rx="16" fill="#c92c43"/>
+          </g>
+          <use href="#him" x="8" y="4" width="50" height="54"/><use href="#her" x="52" y="4" width="50" height="54"/>
+          <path d="M6 58q49 -10 98 0v22H6z" fill="#c92c43"/>
+          <g fill="#ffd977" stroke="#3d0f1f" stroke-width="2.5"><circle cx="22" cy="84" r="7"/><circle cx="88" cy="84" r="7"/><rect x="38" y="76" width="34" height="16" rx="3" fill="#fff6ee"/></g>
+          <text x="55" y="88.5" text-anchor="middle" font-size="11" font-weight="700" fill="#3d0f1f" font-family="Bai Jamjuree">1412</text>
+        </svg>
+      </div>
+      <div class="overlay" id="overlay">
+        <p id="overlayText">แตะเลนที่อยากไป หรือกดลูกศรซ้ายขวา</p>
+        <button class="btn" id="play">ออกรถ</button>
+        <button class="text-btn" id="skip" data-go="gallery">ข้ามไปดูรูป</button>
+      </div>
+    </div>
+    <p class="sr" role="status" id="gameStatus"></p>
+  </section>
+
+  <section class="scene gallery" id="gallery" hidden>
+    <h2 tabindex="-1">อัลบั้มของเรา</h2>
+    <p class="lead">แตะที่ภาพเพื่อดูใกล้ ๆ มีข้อความอยู่ข้างใน</p>
+    <div class="cards" id="cards"></div>
+    <button class="btn next" data-go="letter">เหลืออีกอย่างเดียว</button>
+  </section>
+
+  <section class="scene letter" id="letter" hidden>
+    <div class="count">
+      <h2 tabindex="-1">เราเป็นแฟนกันมาแล้ว</h2>
+      <p><b id="days"></b> วัน</p>
+    </div>
+    <button class="envelope" id="envelope" aria-expanded="false" aria-controls="paper">
+      <svg viewBox="0 0 320 210" aria-hidden="true">
+        <g stroke="#3d0f1f" stroke-width="3" stroke-linejoin="round"><rect x="3" y="3" width="314" height="204" rx="8" fill="#f9cbd3"/><path fill="none" d="M5 204l116-96M315 204L199 108"/><path fill="#ffd977" d="M5 6l155 122L315 6z"/></g>
+        <use href="#heart" x="132" y="88" width="56" height="56" fill="#c92c43"/>
+      </svg>
+      <span>แตะเพื่อเปิดจดหมาย</span>
+    </button>
+    <article class="paper" id="paper" hidden tabindex="-1"></article>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="view-art" id="vArt"></div>
+  <div class="view-text"><h3 id="vTitle"></h3><p id="vCap"></p>
+    <div class="view-nav"><button class="btn" id="vPrev">ก่อนหน้า</button><button class="btn" id="vNext">ถัดไป</button><button class="text-btn" id="vClose">ปิด</button></div></div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
