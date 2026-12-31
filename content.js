@@ -44,7 +44,7 @@ window.GIFT = {
   // Leave photo empty to show the drawing. Example: photo: 'photos/1.jpg'
   gallery: [
     { art: '21DE1B8D-B220-4C6C-B6E7-B3AEE2ED8B26.jpg',    photo: '21DE1B8D-B220-4C6C-B6E7-B3AEE2ED8B26.jpg', title: 'ลอยกระทงครั้งแรก',        caption: 'วันนั้นกูดีใจมากมันเร็วมาก ตั้งตัวไม่ถูกเลย' },
-    { art: 'dinner', photo: '', title: 'หนังเรื่องแรก',   caption: 'หนังเรื่องแรกที่ดูกับอ้วนจำไม่ลืมแน่นอน' },
+    { art: 'D5FED4D5-D4BC-4F81-B197-B2EA60D380A6.jpg', photo: 'D5FED4D5-D4BC-4F81-B197-B2EA60D380A6.jpg', title: 'หนังเรื่องแรก',   caption: 'หนังเรื่องแรกที่ดูกับอ้วนจำไม่ลืมแน่นอน' },
     { art: '653FEB24-544D-498E-A25F-7DC41470FA6F.png',   photo: '653FEB24-544D-498E-A25F-7DC41470FA6F.png', title: 'photobooth',       caption: 'ถ่ายรูปตู้กันครั้งแรก เพื่อนแซวสุดๆ' },
     { art: 'road',   photo: '', title: 'วันที่ธนัขพงศ์บอกณฤดี',  caption: 'อันนีเค้าไม่มีทางลืม แล้วก็ขอโทดที่ไม่ได้ขอในโดมดูดาวอันนั้นด้วยผิดแผนนิดหน่อย' },
     { art: 'F7A4200C-2116-4A2E-AE31-A065215EC00A.jpg',  photo: 'F7A4200C-2116-4A2E-AE31-A065215EC00A.jpg', title: 'valentines แรก',      caption: 'วาเลนไทน์แรกที่มีอ้วนน้อยดีใจสุดๆ' },
